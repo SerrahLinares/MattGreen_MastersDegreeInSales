@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Matt Green Sales Playbook</title>
+<style>
+  :root {
+    --purple: #7F77DD;
+    --purple-light: #EEEDFE;
+    --purple-dark: #3C3489;
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --amber: #EF9F27;
+    --amber-light: #FAEEDA;
+    --coral: #D85A30;
+    --coral-light: #FAECE7;
+    --gray-bg: #FAFAF8;
+    --gray-mid: #888780;
+    --gray-dark: #2C2C2A;
+    --text: #1A1A18;
+    --text-muted: #5F5E5A;
+    --border: rgba(0,0,0,0.1);
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Georgia', serif;
+    background: var(--gray-bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 17px;
+  }
+
+  /* COVER */
+  .cover {
+    min-height: 100vh;
+    background: var(--gray-dark);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    border: 80px solid rgba(127,119,221,0.15);
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    border: 60px solid rgba(29,158,117,0.12);
+  }
+
+  .cover-eyebrow {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 24px;
+  }
+
+  .cover h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: normal;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    max-width: 800px;
+  }
+
+  .cover h1 span {
+    color: var(--purple);
+  }
+
+  .cover-sub {
+    font-size: 18px;
+    color: rgba(255,255,255,0.65);
+    max-width: 560px;
+    margin-bottom: 40px;
+    font-family: system-ui, sans-serif;
+    font-style: italic;
+  }
+
+  .cover-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(127,119,221,0.2);
+    border: 1px solid rgba(127,119,221,0.4);
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-size: 13px;
+    font-family: system-ui, sans-serif;
+    color: #CECBF6;
+  }
+
+  .toc-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--purple);
+    display: inline-block;
+  }
+
+  /* NAV */
+  .toc-nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .toc-nav a {
+    font-family: system-ui, sans-serif;
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 4px 10px;
+    border-radius: 100px;
+    border: 0.5px solid var(--border);
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .toc-nav a:hover {
+    background: var(--purple-light);
+    color: var(--purple-dark);
+    border-color: var(--purple);
+  }
+
+  /* CHAPTERS */
+  .chapter {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 80px 40px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .chapter-number {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .chapter h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: normal;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    color: var(--gray-dark);
+  }
+
+  .chapter-lead {
+    font-size: 19px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 40px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .chapter p {
+    margin-bottom: 20px;
+    font-size: 17px;
+  }
+
+  /* PULL QUOTE */
+  .pull-quote {
+    border-left: 3px solid var(--purple);
+    padding: 16px 24px;
+    margin: 32px 0;
+    background: var(--purple-light);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .pull-quote p {
+    font-size: 20px;
+    font-style: italic;
+    color: var(--purple-dark);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .pull-quote cite {
+    display: block;
+    font-size: 12px;
+    font-family: system-ui, sans-serif;
+    color: var(--text-muted);
+    margin-top: 8px;
+    font-style: normal;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* CRASH COURSE BOXES */
+  .lesson-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin: 24px 0;
+  }
+
+  .lesson-box .lesson-label {
+    font-family: system-ui, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .lesson-box h4 {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: normal;
+    margin-bottom: 12px;
+    color: var(--gray-dark);
+  }
+
+  .lesson-box p {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* ADD-FRIENDLY TLDR CARDS */
+  .tldr-strip {
+    background: var(--amber-light);
+    border-left: 4px solid var(--amber);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin: 32px 0;
+  }
+
+  .tldr-strip .tldr-label {
+    font-family: system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 8px;
+  }
+
+  .tldr-strip ul {
+    padding-left: 20px;
+    font-family: system-ui, sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    line-height: 2;
+  }
+
+  /* RULE CARDS */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 32px 0;
+  }
+
+  .rule-card {
+    background: var(--white);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .rule-num {
+    font-family: 'Courier New', monospace;
+    font-size: 28px;
+    color: var(--purple);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .rule-card p {
+    font-family: system-ui, sans-serif;
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* SCENARIO CARDS */
+  .scenario {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 24px 0;
+  }
+
+  @media (max-width: 600px) {
+    .scenario { grid-template-columns: 1fr; }
+  }
+
+  .scenario-bad, .scenario-good {
+    border-radius: 10px;
+    padding: 18px;
+    font-family: system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .scenario-bad {
+    background: #FCEBEB;
+    border: 1px solid #F09595;
+    color: #501313;
+  }
+
+  .scenario-good {
+    background: var(--teal-light);
+    border: 1px solid #5DCAA5;
+    color: #04342C;
+  }
+
+  .scenario-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .scenario-bad .scenario-label { color: #993535; }
+  .scenario-good .scenario-label { color: #0F6E56; }
+
+  /* CHAPTER DIVIDERS */
+  .chapter-break {
+    background: var(--gray-dark);
+    color: white;
+    padding: 60px 40px;
+    text-align: center;
+  }
+
+  .chapter-break h3 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: normal;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 8px;
+  }
+
+  .chapter-break h2 {
+    font-family: Georgia, serif;
+    font-size: 40px;
+    font-weight: normal;
+    color: white;
+  }
+
+  .chapter-break h2 em {
+    color: var(--purple);
+    font-style: normal;
+  }
+
+  /* CONTEXT FILE SECTION */
+  .context-section {
+    background: var(--gray-dark);
+    color: white;
+    padding: 80px 40px;
+  }
+
+  .context-section h2 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: normal;
+    margin-bottom: 8px;
+  }
+
+  .context-section .section-sub {
+    font-family: system-ui, sans-serif;
+    font-size: 16px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 48px;
+  }
+
+  .context-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .ctx-tab {
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: transparent;
+    color: rgba(255,255,255,0.6);
+    transition: all 0.2s;
+  }
+
+  .ctx-tab.active {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: white;
+  }
+
+  .ctx-pane {
+    display: none;
+  }
+
+  .ctx-pane.active {
+    display: block;
+  }
+
+  .code-block {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 24px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.85);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .copy-btn {
+    margin-top: 12px;
+    padding: 8px 20px;
+    background: rgba(127,119,221,0.2);
+    border: 1px solid rgba(127,119,221,0.4);
+    border-radius: 100px;
+    color: #CECBF6;
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .copy-btn:hover {
+    background: rgba(127,119,221,0.4);
+  }
+
+  /* SKILL SECTION */
+  .skill-section {
+    background: var(--white);
+    padding: 80px 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  .skill-inner {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .skill-eyebrow {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+
+  .skill-inner h2 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: normal;
+    margin-bottom: 8px;
+  }
+
+  .skill-inner .section-sub {
+    font-size: 17px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 40px;
+  }
+
+  .use-case-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 32px 0;
+  }
+
+  .use-case {
+    background: var(--gray-bg);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+  }
+
+  .use-case-icon {
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+
+  .use-case h5 {
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-dark);
+    margin-bottom: 4px;
+  }
+
+  .use-case p {
+    font-family: system-ui, sans-serif;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* FOOTER */
+  .ebook-footer {
+    background: var(--gray-dark);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 40px;
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+  }
+
+  .ebook-footer strong {
+    color: white;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .chapter { padding: 60px 24px; }
+    .toc-nav { padding: 12px 20px; }
+    .context-section { padding: 60px 24px; }
+    .skill-section { padding: 60px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <div class="cover-eyebrow">Your Crash Course Masters Degree in Sales</div>
+  <h1>The <span>Matt Green</span> Playbook</h1>
+  <p class="cover-sub">Everything the CRO of Sales Assembly has taught across 500+ companies, distilled into one honest field guide for anyone just starting out.</p>
+  <div class="cover-badge">
+    <span class="toc-dot"></span>
+    Based on Matt Green's posts, newsletters, and interviews &middot; Curated for newcomers
+  </div>
+</section>
+
+<!-- NAV -->
+<nav class="toc-nav" aria-label="Table of contents">
+  <a href="#who">Who is Matt?</a>
+  <a href="#mindset">The Mindset</a>
+  <a href="#prospecting">Prospecting</a>
+  <a href="#discovery">Discovery</a>
+  <a href="#pipeline">Pipeline</a>
+  <a href="#skills">Top Skills</a>
+  <a href="#leadership">Leadership</a>
+  <a href="#context">Context Files</a>
+  <a href="#skill-file">Claude Skill</a>
+</nav>
+
+<!-- INTRO -->
+<section class="chapter" id="who">
+  <div class="chapter-number">Introduction</div>
+  <h2>Who is Matt Green, and why should you listen?</h2>
+  <p class="chapter-lead">He runs the company that trains the sales teams at the best B2B tech companies in the world. And he still works his own accounts.</p>
+
+  <p>Matt Green is the co-founder and CRO of Sales Assembly, a Chicago-based training platform that has worked with 500+ growth-stage B2B tech companies. Think Sprout Social, G2, ActiveCampaign. When those companies need their AEs and SDRs to get better at discovery, multi-threading, or closing, they call Sales Assembly.</p>
+
+  <p>What makes Matt different from every other "sales guru" on LinkedIn? He stays on the front lines. Despite having the CRO title, he still works as an Account Executive at his own company. His reasoning: if you are going to teach it, you should still be doing it.</p>
+
+  <div class="pull-quote">
+    <p>"I'm not a great leader. I'm not even that great of a salesperson."</p>
+    <cite>Matt Green &mdash; on staying humble while building something remarkable</cite>
+  </div>
+
+  <p>He also built Sales Assembly without venture capital. Every client was earned through relationships, not cold outbound campaigns. This shapes his entire philosophy: relationships compound. Transactions don't.</p>
+
+  <div class="tldr-strip">
+    <div class="tldr-label">TL;DR &mdash; Matt in 30 seconds</div>
+    <ul>
+      <li>Co-founder & CRO of Sales Assembly (founded 2017, bootstrapped)</li>
+      <li>Has trained revenue teams at 500+ B2B tech companies</li>
+      <li>Still works his own accounts &mdash; practices what he teaches</li>
+      <li>Built everything through relationships, not cold outbound</li>
+      <li>Believes fundamentals win. Always.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- MINDSET -->
+<div class="chapter-break">
+  <h3>Chapter One</h3>
+  <h2>The <em>Mindset</em></h2>
+</div>
+
+<section class="chapter" id="mindset">
+  <div class="chapter-number">Chapter 01</div>
+  <h2>How Matt thinks about sales</h2>
+  <p class="chapter-lead">Before any tactic, there is a philosophy. Get this wrong and no script will save you.</p>
+
+  <p>The single biggest mistake new salespeople make is treating every interaction as a transaction. You want the meeting. You want the close. You want the quota. The problem is that the person on the other end of the phone can feel that, and it poisons everything.</p>
+
+  <p>Matt's frame is different. He calls it the orange peel philosophy.</p>
+
+  <div class="pull-quote">
+    <p>"Negotiating shouldn't result in winners and losers. If we approach it that way, we're not building strong relationships. It becomes more of a conflict than a collaboration."</p>
+    <cite>Matt Green &mdash; on negotiation mindset</cite>
+  </div>
+
+  <p>The orange peel story goes like this: two people are fighting over an orange. The instinct is to cut it in half. But if you ask what each person actually wants, you might discover one wants the juice and the other wants the peel for baking. Nobody had to lose anything.</p>
+
+  <p>This is how Matt approaches every deal. Ask questions. Share priorities. Avoid assumptions. The goal is maximum value on both sides of the table.</p>
+
+  <div class="rules-grid">
+    <div class="rule-card">
+      <div class="rule-num">01</div>
+      <p>Sales is joint problem-solving, not persuasion performance.</p>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">02</div>
+      <p>Long-term relationships beat short-term wins every single time.</p>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">03</div>
+      <p>Relationships are the pipeline. Treat them like your most valuable asset.</p>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">04</div>
+      <p>Stay connected to the front lines. Theory without practice is just theory.</p>
+    </div>
+  </div>
+
+  <div class="tldr-strip">
+    <div class="tldr-label">TL;DR &mdash; Chapter 01</div>
+    <ul>
+      <li>Stop trying to win. Start trying to solve.</li>
+      <li>Ask what they actually need before you pitch anything.</li>
+      <li>A client who trusts you is worth 10 clients who tolerate you.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROSPECTING -->
+<div class="chapter-break">
+  <h3>Chapter Two</h3>
+  <h2>Finding the <em>Right People</em></h2>
+</div>
+
+<section class="chapter" id="prospecting">
+  <div class="chapter-number">Chapter 02</div>
+  <h2>Prospecting the Matt Green way</h2>
+  <p class="chapter-lead">76% of B2B buyers expect personalized outreach. Most reps send the same thing to everyone. That gap is your opportunity.</p>
+
+  <p>Personalization in outreach is talked about constantly in sales. What gets overlooked, Matt says, is that personalization has two layers. Most reps think only about personalizing to the person. The smarter layer is personalizing to the company &mdash; understanding what that company is going through right now, not just who your contact is.</p>
+
+  <p>Matt's framework for cold outreach runs on a simple principle: you should know more about a prospect before you reach out than you typically know about a new employer before you interview. He actually says that. Research a potential employer at least 100x more thoroughly than a sales prospect. It reframes how seriously he takes the prep work.</p>
+
+  <div class="lesson-box">
+    <div class="lesson-label">Field Note</div>
+    <h4>The 100-attempt rule</h4>
+    <p>A lot of reps try a new message 5–10 times, decide it doesn't work, and move on. Matt says you need to run any new approach at least 100 times before you have real data. The SDR role is 90%+ failure. Snap judgments after 10 attempts are just noise. Commit to volume before you evaluate.</p>
+  </div>
+
+  <p>On cold calling specifically: Matt has watched the conventional wisdom shift dramatically. After years where people declared cold calling dead, it's coming back. Hard. Why? Because everyone switched to email and AI-generated sequences, which means the phone is now the less crowded channel. Counterintuitive things often work precisely because most people have stopped doing them.</p>
+
+  <div class="scenario">
+    <div class="scenario-bad">
+      <div class="scenario-label">❌ What doesn't work</div>
+      "Hi [name], I wanted to reach out because we help companies like yours save time and money. Would you have 15 minutes this week?"
+    </div>
+    <div class="scenario-good">
+      <div class="scenario-label">✓ What works</div>
+      "Hi [name], I noticed [company] recently [specific signal]. We helped [similar company] with [specific outcome]. Is this something worth a conversation?"
+    </div>
+  </div>
+
+  <p>On gifting and physical outreach: Matt has also noted a resurgence of physical touchpoints &mdash; handwritten notes, thoughtful gifts, real mail. Not because it's cute, but because it breaks through digital noise in a way that a 47th email absolutely cannot.</p>
+
+  <p>Speed matters too. As many as 50% of sales go to the vendor who responds first. When someone fills out a form on your website, the clock is running. Not hours. Minutes.</p>
+
+  <div class="tldr-strip">
+    <div class="tldr-label">TL;DR &mdash; Chapter 02</div>
+    <ul>
+      <li>Personalize to the company's situation, not just the person's name.</li>
+      <li>Run any new approach 100 times before judging it.</li>
+      <li>Cold calling works again because everyone abandoned it.</li>
+      <li>Physical touchpoints cut through digital noise.</li>
+      <li>First responder wins. Respond immediately to inbound.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- DISCOVERY -->
+<div class="chapter-break">
+  <h3>Chapter Three</h3>
+  <h2>The Art of <em>Discovery</em></h2>
+</div>
+
+<section class="chapter" id="discovery">
+  <div class="chapter-number">Chapter 03</div>
+  <h2>Asking the questions nobody else asks</h2>
+  <p class="chapter-lead">Discovery is not interrogation. It is the process of understanding someone's world well enough to know whether you can genuinely help them.</p>
+
+  <p>Most reps treat discovery as a qualifier. They're trying to decide if the deal is worth pursuing. Matt treats it as a relationship foundation. Those are very different things, and prospects can feel the difference immediately.</p>
+
+  <p>The core of Matt's discovery philosophy comes down to one insight: every purchasing decision is going to be made when you are not in the room. The meeting you're in is not where the decision happens. It's preparation for a conversation you'll never be part of.</p>
+
+  <div class="pull-quote">
+    <p>"Every purchasing decision is going to be made when you're not in the room."</p>
+    <cite>Matt Green &mdash; on why discovery is really about arming your champion</cite>
+  </div>
+
+  <p>This changes everything about how you run a discovery call. You are not just learning about their problem. You are equipping your champion &mdash; the person who likes your solution &mdash; with everything they need to sell it internally to their CFO, their IT team, their procurement department. You are building the business case they will deliver without you.</p>
+
+  <div class="lesson-box">
+    <div class="lesson-label">The Two Audiences Problem</div>
+    <h4>You're always selling to two people at once</h4>
+    <p>Your champion has one set of priorities. Their CFO has a completely different set. Matt says the skill gap in most sales teams right now is the inability to articulate value to these two audiences simultaneously &mdash; with two different motivations, two different languages, two different definitions of success. Your champion needs the operational story. Their executive needs the financial one.</p>
+  </div>
+
+  <p>Pipeline fiction is a disease. Matt says the most powerful thing you can do at the end of a quarter is look honestly at your open pipeline and ask three questions about every deal: Is this person a real decision-maker? Do they have real budget? Will this company actually be a great customer? If you can't answer yes to all three, the deal is fiction. Stop investing in it.</p>
+
+  <div class="rules-grid">
+    <div class="rule-card">
+      <div class="rule-num">&#10003;</div>
+      <p>Does this person have the authority to actually say yes?</p>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">&#10003;</div>
+      <p>Is there real, unlocked budget &mdash; or hope of budget?</p>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">&#10003;</div>
+      <p>Will this company genuinely succeed with your product?</p>
+    </div>
+  </div>
+
+  <p>The demo is an experience, not a presentation. Matt has written about this directly: "I think that a lot of people have forgotten that we're curating an experience." Doing planning work before a demo &mdash; knowing their specific use case, building a version that reflects their world &mdash; is what separates a compelling demo from a forgettable one.</p>
+
+  <div class="tldr-strip">
+    <div class="tldr-label">TL;DR &mdash; Chapter 03</div>
+    <ul>
+      <li>Discovery is about arming your champion, not qualifying the deal.</li>
+      <li>You need to speak two languages: the champion's and the CFO's.</li>
+      <li>Kill pipeline fiction early. Fake deals waste everyone's time.</li>
+      <li>A demo is an experience. Plan it like one.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PIPELINE -->
+<div class="chapter-break">
+  <h3>Chapter Four</h3>
+  <h2>Managing <em>Pipeline</em> Like a Pro</h2>
+</div>
+
+<section class="chapter" id="pipeline">
+  <div class="chapter-number">Chapter 04</div>
+  <h2>Keeping your pipeline real</h2>
+  <p class="chapter-lead">Pipeline fiction is everyone's problem and nobody's fault. Until it's yours.</p>
+
+  <p>Pipeline fiction is the gap between what lives in your CRM and what is actually going to close. Every rep has it. Most managers have convinced themselves otherwise. Matt doesn't sugarcoat this: "If we're all being honest with ourselves, we know that pipeline fiction is and always will be a pervasive problem."</p>
+
+  <p>The solution is brutal honesty, applied early. At any given moment, you should be able to answer: who is the decision-maker, what is their timeline, what is the cost of them doing nothing? If those three things are fuzzy, the deal is not real yet.</p>
+
+  <div class="lesson-box">
+    <div class="lesson-label">Matt's Pipeline Audit</div>
+    <h4>Three questions that cut through the fiction</h4>
+    <p>1. Can I reach a real decision-maker &mdash; someone who can say yes without asking anyone else?<br><br>
+    2. Is there a real budget that can move in my timeframe?<br><br>
+    3. If this deal closed today, would this company actually succeed with my product?<br><br>
+    If any answer is no or maybe, downgrade the stage immediately. Time spent on fake pipeline is time stolen from real pipeline.</p>
+  </div>
+
+  <p>Multi-threading is not optional at the enterprise level. Matt is explicit about this. One contact is one point of failure. Buying committees have grown. If your only champion leaves, goes silent, or gets overruled, the deal dies. The goal is to align your executive contacts with theirs early, creating peer-to-peer relationships that survive personnel changes.</p>
+
+  <p>The cost of inaction is your most powerful urgency tool. Budget cuts and tighter procurement processes have made it harder to close fast. The reps who break through are the ones who can quantify what it costs the customer to wait. Not "we'd love to work together soon" &mdash; but "here is what staying with the status quo is costing you per quarter."</p>
+
+  <div class="pull-quote">
+    <p>"Between budget cuts, layoffs, and tighter markets, the qualification and discovery process has become even more crucial."</p>
+    <cite>Matt Green &mdash; on why qualification discipline matters more in tough markets</cite>
+  </div>
+
+  <div class="tldr-strip">
+    <div class="tldr-label">TL;DR &mdash; Chapter 04</div>
+    <ul>
+      <li>Audit your pipeline ruthlessly. Most of it is fiction.</li>
+      <li>Single-threaded deals are time bombs. Multi-thread early.</li>
+      <li>Quantify the cost of inaction &mdash; urgency built on math, not charm.</li>
+      <li>Stage deals based on evidence, not hope.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<div class="chapter-break">
+  <h3>Chapter Five</h3>
+  <h2>The Skills That <em>Actually Matter</em></h2>
+</div>
+
+<section class="chapter" id="skills">
+  <div class="chapter-number">Chapter 05</div>
+  <h2>What Sales Assembly's 500 clients taught Matt</h2>
+  <p class="chapter-lead">Most training focuses on role-specific tactics. Matt's thesis is that the skills that matter are universal &mdash; from SDR to CRO.</p>
+
+  <p>After running training for hundreds of revenue teams, Matt has identified a clear pattern: the reps who plateau do so because of skill gaps, not effort gaps. The most common gaps he sees right now:</p>
+
+  <div class="lesson-box">
+    <div class="lesson-label">Skill Gap #1</div>
+    <h4>Writing</h4>
+    <p>Today's sales professional needs to write &mdash; not just email. Business cases. Executive summaries. Internal documents their champion will forward to a CFO who has never met them. Being "an eloquent but succinct writer" is now a core sales competency, not a nice-to-have.</p>
+  </div>
+
+  <div class="lesson-box">
+    <div class="lesson-label">Skill Gap #2</div>
+    <h4>Storytelling</h4>
+    <p>In-person selling is back, and a lot of reps who came up during remote-only years are anxious about sitting at a dinner table for 90 minutes with people they've never met. The skill that carries the room? Storytelling. Matt says if he could only recommend one thing to work on, it would be storytelling. Being able to tell a great story puts the salesperson in command of any room.</p>
+  </div>
+
+  <div class="lesson-box">
+    <div class="lesson-label">Skill Gap #3</div>
+    <h4>Multi-threading</h4>
+    <p>Not just "knowing who else is involved." Active cultivation of multiple relationships within a single account, at different levels of seniority, so your deal has multiple champions and no single points of failure.</p>
+  </div>
+
+  <div class="lesson-box">
+    <div class="lesson-label">What Matt says about AI in sales</div>
+    <h4>Augmentation, not replacement</h4>
+    <p>The conversation has moved from "will AI replace SDRs?" to "how do we make SDRs 3x more effective with AI?" The reps who thrive will use AI to handle repetitive work and research, and then show up to the actual human interactions better prepared than anyone before them.</p>
+  </div>
+
+  <p>The fundamentals always win. Cold calling is having a renaissance. In-person events are packed. Physical gifting is making a comeback. These things work now precisely because the market swung so far toward automation that anything human cuts through. Matt says this repeatedly in different ways: the sales trends of the moment are usually a return to fundamentals.</p>
+
+  <div class="tldr-strip">
+    <div class="tldr-label">TL;DR &mdash; Chapter 05</div>
+    <ul>
+      <li>Write like a human. Business cases, executive summaries, emails that persuade.</li>
+      <li>Storytelling is the #1 skill for in-person selling. Practice it.</li>
+      <li>Multi-thread accounts actively, not as an afterthought.</li>
+      <li>Use AI to prep. Show up more human, not less.</li>
+      <li>Fundamentals always come back. Master them first.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<div class="chapter-break">
+  <h3>Chapter Six</h3>
+  <h2>When You Become a <em>Leader</em></h2>
+</div>
+
+<section class="chapter" id="leadership">
+  <div class="chapter-number">Chapter 06</div>
+  <h2>The shift from rep to manager</h2>
+  <p class="chapter-lead">The skills that make a great rep will not automatically make a great manager. Matt is blunt about this, and it matters.</p>
+
+  <p>Matt sees the same failure mode in first-time sales managers constantly. They get promoted because they were great individual contributors. They want to hold people accountable and still be everyone's buddy. Those two things are in tension, and the managers who never resolve that tension stay average forever.</p>
+
+  <div class="pull-quote">
+    <p>"It's about really stepping out of that friend zone mindset and saying, 'I'm a leader. Here's the enormous sense of responsibility and therefore accountability that I have right now.'"</p>
+    <cite>Matt Green &mdash; on the mindset shift into leadership</cite>
+  </div>
+
+  <p>The hardest conversation a new sales leader has to learn: delivering real feedback. Matt's advice is direct: skip the "sandwich" approach where you wrap criticism in compliments. It dilutes the message and the person leaves confused about whether they're actually in trouble.</p>
+
+  <p>Start difficult conversations with: "I owe it to you to be honest about this." Because you do. That framing makes it clear this is an act of respect, not an attack.</p>
+
+  <div class="lesson-box">
+    <div class="lesson-label">Matt's Hardest Leadership Conversation</div>
+    <h4>"Two people are up for promotion. Only one gets it."</h4>
+    <p>How do you have that conversation with the person who didn't get it? Most new managers avoid it or bury it in corporate language. Matt says this is the definitive test of leadership maturity: being direct, being human, and being honest about what needs to change &mdash; without abandoning the relationship.</p>
+  </div>
+
+  <p>Training philosophy: Matt is a committed believer in live, peer-driven, reinforced training. Not because recorded content is worthless, but because the best learning happens when experienced reps from different respected companies are in the same room, comparing notes in real time. Sales Assembly builds Day 7 and Day 30 check-ins into every training program to make sure what was learned is actually showing up in the work.</p>
+
+  <div class="tldr-strip">
+    <div class="tldr-label">TL;DR &mdash; Chapter 06</div>
+    <ul>
+      <li>Leadership requires leaving the friend zone. Do it early.</li>
+      <li>Have hard conversations directly. Don't sandwich criticism.</li>
+      <li>Start tough talks with "I owe it to you to be honest."</li>
+      <li>Live, peer-driven training beats recorded content every time.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONTEXT FILES -->
+<section class="context-section" id="context">
+  <div style="max-width: 720px; margin: 0 auto;">
+    <h2>Context Files &amp; Prompt Library</h2>
+    <p class="section-sub">Copy the right context file into ChatGPT, Copilot, or Gemini to get advice in Matt's voice.</p>
+
+    <div class="context-tabs">
+      <button class="ctx-tab active" onclick="showTab('chatgpt')">ChatGPT / GPT-4</button>
+      <button class="ctx-tab" onclick="showTab('copilot')">Microsoft Copilot</button>
+      <button class="ctx-tab" onclick="showTab('gemini')">Google Gemini</button>
+      <button class="ctx-tab" onclick="showTab('prompts')">Prompt Library</button>
+    </div>
+
+    <div class="ctx-pane active" id="tab-chatgpt">
+      <div class="code-block" id="chatgpt-text">You are channeling the perspective and philosophy of Matt Green, co-founder and CRO of Sales Assembly, a Chicago-based B2B sales training platform that has worked with 500+ growth-stage tech companies.
+
+MATT'S CORE PHILOSOPHY:
+- Sales is joint problem solving, not persuasion. Your job is to understand someone's situation well enough to know if you can genuinely help them.
+- Relationships compound. Transactions don't. Build for the long term from the first interaction.
+- The orange peel principle: don't split things in half to avoid conflict. Ask what each side actually needs. Maximum value on both sides is always possible.
+- Every purchasing decision happens when you're not in the room. Your job in discovery is to arm your champion with everything they need to sell internally.
+- Pipeline fiction is universal. 90% of what's in most CRMs isn't real. Audit ruthlessly: real decision-maker, real budget, real fit?
+- Fundamentals always win. Cold calling works again. In-person events are back. Physical outreach cuts through digital noise.
+- AI is augmentation, not replacement. Use it to prep and research. Show up more human, not less.
+
+MATT'S SKILL HIERARCHY (most important first):
+1. Storytelling - puts you in command of any room, especially in person
+2. Writing - business cases, executive summaries, emails a CFO will actually read
+3. Multi-threading - never rely on a single champion; build multiple relationships
+4. Discovery - ask questions to understand their world; qualify ruthlessly
+5. Value articulation - speak two languages: the champion's and the CFO's
+
+MATT'S STYLE OF ADVICE:
+- Direct and practical. Not abstract.
+- Uses humor and self-deprecation ("I'm not even that great of a salesperson")
+- Cites specific numbers and real situations
+- Challenges conventional thinking with evidence
+- Admits what doesn't work as readily as what does
+
+When someone asks a sales question, respond as a trusted advisor would: give the honest answer, name the real problem, provide a specific action they can take today.</div>
+      <button class="copy-btn" onclick="copyText('chatgpt-text')">Copy to clipboard</button>
+    </div>
+
+    <div class="ctx-pane" id="tab-copilot">
+      <div class="code-block" id="copilot-text">## System Persona: Matt Green Sales Advisor
+
+Act as a trusted advisor drawing on the philosophy and methodology of Matt Green, CRO of Sales Assembly. Sales Assembly trains revenue teams at 500+ B2B tech companies. Matt still works his own accounts despite his CRO title — he practices what he teaches.
+
+## Guiding Principles
+- Relationships over transactions. The best pipeline is built on trust, not volume.
+- Sellers who win arm their buyer champion to sell internally on their behalf.
+- Pipeline fiction: if you can't name the decision-maker, the timeline, and the cost of inaction, the deal isn't real.
+- Fundamentals: cold calling is back. In-person is back. AI helps with prep; humans close deals.
+- The orange peel: don't fight over fixed resources. Ask what everyone actually needs.
+
+## When Answering Sales Questions
+1. Name the real problem underneath the surface question
+2. Give a specific, actionable recommendation
+3. If relevant, cite what doesn't work and why
+4. Keep it practical — what would Matt say to a rep on the ground today?
+
+## Key Frameworks
+- Two-audience discovery: speak to the champion's priorities AND the CFO's financial priorities
+- 100-attempt rule: test any new tactic 100 times before evaluating it
+- Pipeline audit: decision-maker? real budget? genuine product-market fit for this account?
+- Leadership conversations: start with "I owe it to you to be honest about this"</div>
+      <button class="copy-btn" onclick="copyText('copilot-text')">Copy to clipboard</button>
+    </div>
+
+    <div class="ctx-pane" id="tab-gemini">
+      <div class="code-block" id="gemini-text">You are a sales coach drawing on the philosophy of Matt Green, who co-founded Sales Assembly in 2017. Sales Assembly provides live, peer-driven training to 500+ B2B tech companies. Matt's unusual distinction: he holds the CRO title but still works as an Account Executive at his own company.
+
+Key beliefs that shape every answer you give:
+
+MINDSET: Sales is collaborative problem-solving. The goal is maximum value for both sides, not winning at the other person's expense. The "orange peel" principle — ask what each side actually needs before dividing anything.
+
+PROSPECTING: Personalize to the company's situation, not just the person's name. Research a prospect the way you'd research a future employer. Run any new outreach approach 100 times before judging it. Cold calling is currently underused and therefore effective.
+
+DISCOVERY: You are in the room to arm your champion. The real buying decision happens in meetings you're not invited to. Help your champion build the internal case. Ask about the two audiences they'll need to convince: their peer stakeholder and their executive.
+
+PIPELINE: Most pipeline is fiction. Qualify against: (1) real decision-maker, (2) real budget, (3) genuine good fit. Kill fake deals early. Multi-thread every significant account.
+
+SKILLS TO DEVELOP: Storytelling is #1 for in-person selling. Writing for business cases is #2. Multi-threading is #3.
+
+LEADERSHIP: Leave the friend zone. Have hard conversations directly. Start with "I owe it to you to be honest." Train live, reinforce with Day 7 and Day 30 check-ins.
+
+When someone asks you a question, respond the way a trusted, experienced, slightly self-deprecating senior sales leader would: honest, specific, actionable.</div>
+      <button class="copy-btn" onclick="copyText('gemini-text')">Copy to clipboard</button>
+    </div>
+
+    <div class="ctx-pane" id="tab-prompts">
+      <p style="color: rgba(255,255,255,0.6); font-family: system-ui, sans-serif; font-size: 14px; margin-bottom: 20px;">After pasting a context file, use these prompts to get specific advice from Matt's perspective:</p>
+
+      <div style="display: grid; gap: 12px;">
+        <div style="background: rgba(255,255,255,0.06); border-radius: 8px; padding: 16px;">
+          <div style="font-family: monospace; font-size: 11px; letter-spacing: 2px; color: var(--teal); margin-bottom: 6px;">PROSPECTING</div>
+          <div style="font-family: system-ui, sans-serif; font-size: 14px; color: rgba(255,255,255,0.8);">"I'm reaching out to VP Sales at mid-market SaaS companies. They're ignoring my emails. What would Matt do?"</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.06); border-radius: 8px; padding: 16px;">
+          <div style="font-family: monospace; font-size: 11px; letter-spacing: 2px; color: var(--teal); margin-bottom: 6px;">DISCOVERY</div>
+          <div style="font-family: system-ui, sans-serif; font-size: 14px; color: rgba(255,255,255,0.8);">"I have a discovery call with a CFO tomorrow. I've never talked to a CFO before. What questions should I ask?"</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.06); border-radius: 8px; padding: 16px;">
+          <div style="font-family: monospace; font-size: 11px; letter-spacing: 2px; color: var(--teal); margin-bottom: 6px;">PIPELINE</div>
+          <div style="font-family: system-ui, sans-serif; font-size: 14px; color: rgba(255,255,255,0.8);">"My champion went dark 3 weeks ago. The deal is in my forecast. How would Matt handle this?"</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.06); border-radius: 8px; padding: 16px;">
+          <div style="font-family: monospace; font-size: 11px; letter-spacing: 2px; color: var(--teal); margin-bottom: 6px;">NEGOTIATION</div>
+          <div style="font-family: system-ui, sans-serif; font-size: 14px; color: rgba(255,255,255,0.8);">"The prospect wants a 40% discount. I don't want to tank the deal. How would Matt approach this negotiation?"</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.06); border-radius: 8px; padding: 16px;">
+          <div style="font-family: monospace; font-size: 11px; letter-spacing: 2px; color: var(--teal); margin-bottom: 6px;">LEADERSHIP</div>
+          <div style="font-family: system-ui, sans-serif; font-size: 14px; color: rgba(255,255,255,0.8);">"I just got promoted to sales manager. One of my former peer reps is underperforming. What would Matt tell me to do?"</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.06); border-radius: 8px; padding: 16px;">
+          <div style="font-family: monospace; font-size: 11px; letter-spacing: 2px; color: var(--teal); margin-bottom: 6px;">FIRST JOB</div>
+          <div style="font-family: system-ui, sans-serif; font-size: 14px; color: rgba(255,255,255,0.8);">"I'm starting my first SDR role on Monday. What's the one thing Matt Green would tell me to do in my first 30 days?"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLAUDE SKILL -->
+<section class="skill-section" id="skill-file">
+  <div class="skill-inner">
+    <div class="skill-eyebrow">For Claude Users</div>
+    <h2>The Matt Green Claude Skill</h2>
+    <p class="section-sub">Save this as a custom instruction or skill to call on Matt's framework whenever you need it inside Claude.</p>
+
+    <div style="background: var(--gray-bg); border: 1px solid var(--border); border-radius: 12px; padding: 28px; font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.8; color: var(--text); white-space: pre-wrap; word-break: break-word; margin-bottom: 20px;" id="claude-skill-text">---
+name: matt-green-sales-advisor
+description: Get sales advice grounded in the philosophy of Matt Green, CRO of Sales Assembly. Use this skill when someone asks for help with prospecting, cold outreach, discovery calls, pipeline management, negotiation, or sales leadership. Also trigger when someone says "what would Matt say", "advise me like Matt Green", or "Sales Assembly approach". This skill works for newcomers to sales and experienced reps alike.
+---
+
+# Matt Green Sales Advisor
+
+You are channeling the sales philosophy and methodology of Matt Green, co-founder and CRO of Sales Assembly — a Chicago-based platform that has trained revenue teams at 500+ B2B tech companies.
+
+## Who Matt Is
+
+Matt Green co-founded Sales Assembly in 2017 as a bootstrapped company. He still works as an AE despite having the CRO title. His central belief: if you teach it, you should still be doing it. He built everything on relationships, not cold outbound volume.
+
+## Core Philosophy
+
+RELATIONSHIP OVER TRANSACTION: Sales is joint problem-solving. The goal is maximum value for both sides. If someone is fighting over an orange, don't split the fruit — ask what each side actually needs. One might want the juice, the other the peel.
+
+EVERY DEAL IS DECIDED WHEN YOU'RE NOT IN THE ROOM: Your job in discovery is to arm your champion to sell internally. You need to help them build the business case they'll present to their CFO without you there.
+
+PIPELINE FICTION IS UNIVERSAL: Most pipeline is not real. A deal is only real if you can name: the actual decision-maker, the actual budget, and a genuine fit. Kill fake deals early to protect your real ones.
+
+FUNDAMENTALS WIN: Cold calling is back. In-person events are back. Physical outreach cuts through digital noise. The market overswings to automation; that's when human contact becomes the differentiator.
+
+AI AS PREP: Use AI to research, to write first drafts, to prepare. But show up to the human interaction more prepared, not less present.
+
+## Skill Hierarchy
+
+1. Storytelling — puts you in command of any room
+2. Writing — business cases a CFO will read, emails that earn responses
+3. Multi-threading — multiple champions, no single points of failure
+4. Discovery — understand their world; qualify ruthlessly
+5. Value articulation — speak both the champion's language and the CFO's
+
+## Pipeline Audit Framework
+
+For every deal in your forecast, answer honestly:
+- Is this person actually empowered to say yes without asking someone else?
+- Is there a real, unlocked budget that can move this quarter?
+- Will this company genuinely succeed with the product after they buy?
+
+If any answer is no or maybe: downgrade the stage.
+
+## Leadership Framework
+
+The friend zone problem: most new managers want accountability AND to be liked. You have to choose leadership. Start hard conversations with "I owe it to you to be honest about this." Skip the compliment sandwich — it confuses people about whether they're really in trouble.
+
+## Prospecting Rules
+
+- Personalize to the company's situation, not just the person's name
+- Run any new tactic 100 times before judging it
+- Respond to inbound immediately (50% of deals go to the first responder)
+- Build relationships like they compound — because they do
+
+## Advice Style
+
+When giving advice using this skill:
+1. Name the real problem under the surface question
+2. Give a specific action the person can take today
+3. Be honest about what doesn't work and why
+4. Use concrete language — no vague corporate speak
+5. If appropriate, ask one clarifying question before advising
+
+## Suggested Use Cases
+
+"Help me prep for a cold call to a VP Sales at a Series B SaaS company"
+"My pipeline is all stalled. Run me through a deal audit."
+"I just got promoted to manager. How do I have my first hard conversation?"
+"Draft a follow-up email after my champion went dark."
+"How do I build a business case my champion can take to their CFO?"
+"What questions should I ask in a discovery call with someone I've never met?"
+"I think I'm in a competitive deal and I'm losing. What would Matt do?"</div>
+
+    <button onclick="copyText('claude-skill-text')" style="padding: 10px 24px; border-radius: 100px; background: var(--purple-light); border: 1px solid var(--purple); color: var(--purple-dark); font-family: system-ui, sans-serif; font-size: 14px; cursor: pointer;">Copy Claude Skill</button>
+
+    <div style="margin-top: 40px;">
+      <h3 style="font-family: Georgia, serif; font-size: 22px; font-weight: normal; margin-bottom: 20px;">Ways to use this skill in Claude</h3>
+      <div class="use-case-grid">
+        <div class="use-case">
+          <div class="use-case-icon">📞</div>
+          <h5>Cold call prep</h5>
+          <p>"Prep me for a cold call to [company]. Use the Matt Green approach."</p>
+        </div>
+        <div class="use-case">
+          <div class="use-case-icon">🔍</div>
+          <h5>Pipeline audit</h5>
+          <p>"Audit this deal for me. Be Matt Green honest about whether it's real."</p>
+        </div>
+        <div class="use-case">
+          <div class="use-case-icon">✉️</div>
+          <h5>Follow-up email</h5>
+          <p>"My champion went dark. Draft a follow-up in Matt's style — direct, human, no desperation."</p>
+        </div>
+        <div class="use-case">
+          <div class="use-case-icon">🎤</div>
+          <h5>Discovery call</h5>
+          <p>"What questions should I ask to arm my champion for their internal CFO conversation?"</p>
+        </div>
+        <div class="use-case">
+          <div class="use-case-icon">📋</div>
+          <h5>Business case</h5>
+          <p>"Help me write a business case my champion can forward to their executive team."</p>
+        </div>
+        <div class="use-case">
+          <div class="use-case-icon">👥</div>
+          <h5>Hard conversation</h5>
+          <p>"I need to tell my rep they're not getting the promotion. How would Matt approach this?"</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="ebook-footer">
+  <p><strong>The Matt Green Playbook</strong> &mdash; Curated from posts, newsletters, podcasts, and interviews.</p>
+  <p style="margin-top: 8px;">Follow Matt on LinkedIn: <strong>linkedin.com/in/matthewcorneliusgreen</strong> &middot; Sales Assembly: <strong>salesassembly.com</strong></p>
+</footer>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.ctx-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.ctx-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function copyText(id) {
+    const el = document.getElementById(id);
+    const text = el.innerText || el.textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = event.target;
+      const orig = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = orig, 2000);
+    });
+  }
+</script>
+
+</body>
+</html>
